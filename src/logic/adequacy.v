@@ -39,7 +39,7 @@ Proof.
   iDestruct (own_valid_2 with "X1 X2") as "%Hv".
   apply auth_both_valid_discrete in Hv. destruct Hv as (Hv&_).
   rewrite lookup_included in Hv. specialize (Hv k).
-  rewrite lookup_singleton in Hv. done.
+  rewrite lookup_singleton_eq in Hv. done.
 Qed.
 
 Local Lemma use_interp_span g c c0 :
@@ -207,7 +207,7 @@ Proof.
   apply rtc_nsteps in Hsteps.
   destruct Hsteps as (m,Hsteps).
 
-  eapply uPred.pure_soundness.
+  eapply pure_soundness.
   apply (@step_fupdN_soundness_no_lc _ _ _ _ (S m) 0). iIntros.
 
   iMod (interp_init t0 ns nw) as "[%HinterpGS [%He (Hi&#?&#?&?&?)]]".
@@ -235,6 +235,7 @@ Proof.
   destruct (to_val e').
   { iDestruct "Hwp" as "((%&%)&%&%&%)". subst. eauto 10. }
   { iDestruct "Hwp" as "((%&%)&%)". eauto. }
+  Unshelve. apply _.
 Qed.
 
 (* The main theorem *)

@@ -4,7 +4,7 @@
  (modules :standard \ noaxioms)
  ; TODO use :standard, when achieving to a stable development
  (flags -w -implicits-in-term,-redundant-canonical-projection,-ambiguous-paths,-implicit-core-hint-db,-custom-entry-overridden,-deprecated-hint-without-locality,-deprecated-ident-entry,-deprecated-hint-rewrite-without-locality,-deprecated-instance-without-locality,-notation-overridden)
- (theories stdpp iris Ltac2 Equations)
+ (theories Stdlib stdpp iris Ltac2 Equations)
 )
 
 (include_subdirs qualified)

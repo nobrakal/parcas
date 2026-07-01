@@ -1,4 +1,4 @@
-From Coq Require Import Sorting.Sorting Orders.
+From Stdlib Require Import Sorting.Sorting Orders.
 From Equations Require Import Equations Signature.
 
 From iris.proofmode Require Import proofmode.
@@ -639,9 +639,9 @@ Proof.
     rewrite insert_app_r_alt. f_equal. rewrite length_take.
     replace (mid + mid2 - (mid + mid2) `min` length xs) with 0%nat by lia. simpl.
     replace 0 with ((mid + mid2) - (mid + mid2)) by lia.
-    rewrite -drop_insert_le //. 2:rewrite length_take; lia.
-    erewrite drop_S. 2:rewrite list_lookup_insert //.
-    f_equal. rewrite drop_insert_gt. 2,3:lia. f_equal. lia. }
+    rewrite -drop_insert_ge //. 2:rewrite length_take; lia.
+    erewrite drop_S. 2:rewrite list_lookup_insert_eq //.
+    f_equal. rewrite drop_insert_lt. 2,3:lia. f_equal. lia. }
 
   rewrite Hxt.
   iDestruct (slice_open_split with "Hst2") as "(U1&U2)". done.

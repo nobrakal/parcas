@@ -1,4 +1,4 @@
-From Coq.ssr Require Import ssreflect.
+From Stdlib.ssr Require Import ssreflect.
 From stdpp Require Import base list numbers.
 
 Definition range (n m:nat) : list nat := seq n (m-n).
@@ -37,7 +37,7 @@ Lemma elem_of_range i n m :
   i ∈ range n m ->
   n <= i < m.
 Proof.
-  rewrite elem_of_list_lookup.
+  rewrite list_elem_of_lookup.
   intros (j,Hj).
   assert (j < (m - n)) by eauto using lookup_range_lt_Some.
   apply lookup_range_inv in Hj. subst. lia.
@@ -84,22 +84,22 @@ Local Existing Instances monoid_ne monoid_assoc monoid_comm
   monoid_homomorphism_op_proper
   monoid_homomorphism_ne weak_monoid_homomorphism_proper.
 
-Definition big_opN {M:ofe} {o:M → M → M} `{!Monoid o} (f:nat → M) (n m:nat) : M :=
+Definition big_opN {M:ofe} {o:M → M → M} `{!MonoidOps o u} (f:nat → M) (n m:nat) : M :=
   big_opL o (fun _ => f) (range n m).
 
-Lemma big_opN_eq {M:ofe} {o:M → M → M} `{!Monoid o} (f:nat → M) (n m:nat) :
-  big_opN f n m =  big_opL o (fun _ => f) (range n m).
+Lemma big_opN_eq {M:ofe} {o:M → M → M} `{!MonoidOps o u} (f:nat → M) (n m:nat) :
+  big_opN (o:=o) f n m =  big_opL o (fun _ => f) (range n m).
 Proof. reflexivity. Qed.
-Global Instance: Params (@big_opN) 3 := {}.
-Global Arguments big_opN {M} o {_} _ !_ /.
+Global Instance: Params (@big_opN) 4 := {}.
+Global Arguments big_opN {M} o {u _} _ !_ /.
 
 Section big_opN.
-Context {M : ofe} {o : M → M → M} `{!Monoid o}.
+Context {M : ofe} {o : M → M → M} `{!Monoid o u}.
 Infix "`o`" := o (at level 50, left associativity).
 Implicit Types n m: nat.
 Implicit Types f : nat -> M.
 
-Lemma big_opN_0 f n m : m <= n -> big_opN o f n m = monoid_unit.
+Lemma big_opN_0 f n m : m <= n -> big_opN o f n m = u.
 Proof. intros. rewrite /big_opN range_zero //. Qed.
 
 Lemma big_opN_S f n m :
@@ -345,7 +345,7 @@ Proof.
   { intros. apply HP with (k:=i-n). rewrite lookup_range; try lia. f_equiv. lia. }
   { intros ?? Hk. generalize Hk. intros.
     apply lookup_range_inv in Hk; try lia.
-    apply HP. apply elem_of_range. eauto using elem_of_list_lookup_2. }
+    apply HP. apply elem_of_range. eauto using list_elem_of_lookup_2. }
 Qed.
 
 Lemma list_snoc_exists {A} (xs:list A) :
@@ -481,8 +481,8 @@ Proof.
   { done. }
   rewrite big_sepL_app big_sepL_singleton right_id_L.
   iDestruct "H" as "[Hx Hxs]".
-  rewrite length_app; simpl; rewrite (comm_L _ _ 1).
-  iApply big_sepN_snoc; first lia.
+  rewrite length_app Nat.add_1_r.
+  iApply (big_sepN_snoc 0 (length xs)); first lia.
   iSpecialize ("IH" with "Hx").
   iSplitL "IH".
   { iApply (big_sepN_impl with "IH").

@@ -1,4 +1,4 @@
-From Coq Require Import ssreflect.
+From Stdlib Require Import ssreflect.
 From stdpp Require Import base ssreflect gmap fin_sets.
 
 From parcas.utils Require Import graph more_iris more_maps_and_sets.
@@ -202,7 +202,7 @@ Lemma Transferable_reachable g t1 t2 :
 Proof.
   induction 1 as [ | | ?????? (?&_) (?&_) ].
   { apply rtc_refl. }
-  { by eapply rtc_transitive. }
+  { by eapply rtc_trans. }
   { eapply rtc_l. done. eapply rtc_r. done. done. }
 Qed.
 
@@ -219,7 +219,7 @@ Proof.
     { left. apply rtc_refl. }
     { eauto. } }
   { edestruct IHHpad1 as [ | (?&?)]. done.
-    { left. eapply rtc_transitive. done. by apply Transferable_reachable. }
+    { left. eapply rtc_trans. done. by apply Transferable_reachable. }
     { eauto. } }
   { inversion Hreach; subst.
     { left.
@@ -251,7 +251,7 @@ Lemma build_true_loop (g:graph) x y :
   loop g x.
 Proof.
   intros ? Hr1 Hr2. inversion Hr1. congruence. subst.
-  eexists. split; first done. eapply rtc_transitive. done. done.
+  eexists. split; first done. eapply rtc_trans. done. done.
 Qed.
 
 Lemma Transferable_in_between g t1 t2 y y' :
@@ -269,7 +269,7 @@ Proof.
   { edestruct Transferable_inv_reachable as [ | (?&?)].
     apply Hpad1. done.
     { eauto. }
-    { apply rtc_transitive with (y:=t2).
+    { apply rtc_trans with (y:=t2).
       { by eapply Transferable_reachable. }
       { by apply IHHpad2. } } }
   { inversion Hrin; subst.

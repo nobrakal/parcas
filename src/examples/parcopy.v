@@ -68,14 +68,14 @@ Proof.
       { rewrite !right_id_L //. }
     rewrite Hxs. by iApply big_sepN_0. }
     iIntros. rewrite (nil_length_inv xs) // (nil_length_inv ys).
-    iFrame "#∗". lia. }
+    iFrame "Hs Ht #". lia. }
 
   iMod (split_array_alloc ys) as (γ) "[Helems Hnone]".
   iMod (cinv_alloc _ (nroot.@"cp") (inv_inner γ ps pt s t xs) with "[Ht Hs Helems]") as "[%ρ (#Hinv&Hρ)]".
   { by iFrame. }
 
   iAssert ([∗ nat] i ∈ [0; n], (cinv_own ρ (1/nat_to_Qp n)))%I with "[Hρ]" as "X1".
-  { iApply fractional_split_n_times. lia. iFrame. }
+  { iApply (fractional_split_n_times (cinv_own ρ) n 1%Qp _ ltac:(lia)). iFrame. }
 
   iDestruct (big_sepL_to_big_sepN with "Hnone") as "X2".
   rewrite -Hl -Hn.

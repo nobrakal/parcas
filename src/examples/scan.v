@@ -170,7 +170,7 @@ Local Lemma sum_one_take i j xs :
   sum_one xs j = sum_one (take i xs) j.
 Proof.
   intros. rewrite /sum_one.
-  rewrite !lookup_total_take //. lia.
+  rewrite !lookup_total_take_lt //. lia.
 Qed.
 
 Local Lemma take_snoc `{Inhabited A} (xs:list A) i :
@@ -182,7 +182,7 @@ Proof.
   replace [xs !!! (i-1)] with (take 1 (drop (i-1) xs)).
   { rewrite take_take_drop. f_equal. lia. }
   { apply list_eq. intros j. destruct j; simpl.
-    { rewrite lookup_take. 2:lia. rewrite lookup_drop.
+    { rewrite lookup_take_lt. 2:lia. rewrite lookup_drop.
       rewrite right_id_L list_lookup_lookup_total_lt //. lia. }
     { rewrite lookup_take_ge //. lia. } }
 Qed.
@@ -222,7 +222,7 @@ Proof.
   { apply sum_one_even.
     { rewrite !length_take. rewrite I1 I2.
       rewrite an_eq //. intros ->. simpl in *. lia. }
-    { intros j Hj. rewrite length_take in Hj. rewrite lookup_take. 2:lia.
+    { intros j Hj. rewrite length_take in Hj. rewrite lookup_take_lt. 2:lia.
       rewrite X1. 2:lia. rewrite -sum_one_take //.
       rewrite Nat.min_l // in Hj.
       rewrite (Nat.div_mod i 2) // Hmod right_id_L. lia. } }
@@ -252,7 +252,7 @@ Proof.
       rewrite Hdiv an_eq //.
       { intros ->. simpl in *. lia. } }
     { intros j Hj. rewrite length_take in Hj.
-      rewrite lookup_take. 2:lia. rewrite X1. 2:lia.
+      rewrite lookup_take_lt. 2:lia. rewrite X1. 2:lia.
       rewrite -sum_one_take //.
       rewrite Nat.min_l // in Hj.
       rewrite (Nat.div_mod i 2) // Hmod'. lia. } }

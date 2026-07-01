@@ -1,4 +1,4 @@
-From Coq Require Import ssreflect.
+From Stdlib Require Import ssreflect.
 From stdpp Require Import base sets fin_sets.
 From parcas Require Import syntax semantics.
 

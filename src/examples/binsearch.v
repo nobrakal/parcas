@@ -1,4 +1,4 @@
-From Coq Require Import Sorting.Sorting Orders.
+From Stdlib Require Import Sorting.Sorting Orders.
 
 From iris.proofmode Require Import proofmode.
 From iris.base_logic.lib Require Import cancelable_invariants.

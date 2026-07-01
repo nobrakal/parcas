@@ -1,4 +1,4 @@
-From Coq Require Import Sorting.Sorting Orders.
+From Stdlib Require Import Sorting.Sorting Orders.
 
 From iris.proofmode Require Import proofmode.
 From iris.base_logic.lib Require Import invariants gen_heap.
@@ -348,7 +348,7 @@ Proof.
     iFrame. iApply (big_sepMS_impl with "[$]").
     iModIntro. iIntros (??) "(?&X)".
     iSpecialize ("X" with "[%]").
-    { intros ->. rewrite lookup_delete // in Hx''. }
+    { intros ->. rewrite lookup_delete_eq // in Hx''. }
     by iFrame. }
 Qed.
 
