@@ -1,4 +1,4 @@
-From Coq Require Import Sorting.Sorting Orders.
+From Stdlib Require Import Sorting.Sorting Orders.
 From Equations Require Import Equations Signature.
 
 From iris.proofmode Require Import proofmode.

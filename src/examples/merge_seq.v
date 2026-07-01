@@ -1,4 +1,4 @@
-From Coq Require Import Sorting.Sorting Orders.
+From Stdlib Require Import Sorting.Sorting Orders.
 
 From iris.proofmode Require Import proofmode.
 
@@ -206,8 +206,8 @@ Proof.
     iSplitR; first done. iFrame.
     replace (take (j + (1 + i)) (<[i + j:=x]> ys) ++ drop (1 + i) xs) with (take (j + i) ys ++ drop i xs). done.
     replace (j + (1 + i)) with (S (i + j)) by lia.
-    erewrite take_S_r. 2:rewrite list_lookup_insert //. 2:lia.
-    rewrite take_insert; last lia.
+    erewrite take_S_r. 2:rewrite list_lookup_insert_eq //. 2:lia.
+    rewrite take_insert_ge; last lia.
     erewrite drop_S. 2:done. simpl.
     rewrite -assoc_L comm_L //. }
 Qed.
@@ -318,8 +318,8 @@ Proof.
     iSplitR; first done. rewrite Nat2Z.id. simpl.
     replace (take (S j) (<[j:=(^x1)%V]> xs) ++ (VInt <$> ZSort.merge (drop (S i1) xs1) (drop i2 xs2))) with (take j xs ++ (VInt <$> ZSort.merge (drop i1 xs1) (drop i2 xs2))). done.
     rewrite (drop_S _ _ _ Hx1).
-    erewrite take_S_r. 2:rewrite list_lookup_insert //; last lia.
-    rewrite take_insert; last lia.
+    erewrite take_S_r. 2:rewrite list_lookup_insert_eq //; last lia.
+    rewrite take_insert_ge; last lia.
     rewrite -assoc_L.
     erewrite merge_cons_l.
     2:{ rewrite lookup_drop right_id_L //. }
@@ -349,8 +349,8 @@ Proof.
     iSplitR; first done. rewrite Nat2Z.id. simpl.
     replace (take (S j) (<[j:=(^x2)%V]> xs) ++ (VInt <$> ZSort.merge (drop i1 xs1) (drop (S i2) xs2))) with (take j xs ++ (VInt <$> ZSort.merge (drop i1 xs1) (drop i2 xs2))). done.
     rewrite (drop_S _ _ _ Hx2).
-    erewrite take_S_r. 2:rewrite list_lookup_insert //; last lia.
-    rewrite take_insert; last lia.
+    erewrite take_S_r. 2:rewrite list_lookup_insert_eq //; last lia.
+    rewrite take_insert_ge; last lia.
     rewrite -assoc_L.
     erewrite merge_cons_r.
     2:{ rewrite lookup_drop right_id_L //. }

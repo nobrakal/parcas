@@ -1,4 +1,4 @@
-From Coq.ssr Require Import ssreflect.
+From Stdlib.ssr Require Import ssreflect.
 From stdpp Require Import base ssreflect sets gmap fin_sets.
 
 From parcas Require Import gset_fixpoint.

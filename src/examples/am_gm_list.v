@@ -1,7 +1,7 @@
-Require Import Coq.Lists.List.
-Require Import Coq.Arith.Arith.
-Require Import Coq.Arith.Wf_nat.
-Require Import Coq.micromega.Lia.
+Require Import Stdlib.Lists.List.
+Require Import Stdlib.Arith.Arith.
+Require Import Stdlib.Arith.Wf_nat.
+Require Import Stdlib.micromega.Lia.
 From Equations Require Import Equations.
 Import ListNotations.
 

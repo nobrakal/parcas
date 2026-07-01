@@ -1,4 +1,4 @@
-Require Import ssreflect.
+From Stdlib Require Import ssreflect.
 From stdpp Require Import strings binders gmap gmultiset.
 
 From parcas.utils Require Export graph.

@@ -87,10 +87,10 @@ Proof.
 
   iAssert ([∗ nat] i ∈ [0; n], i ↪[γ] VUnit)%I with "[Hf]" as "Hf".
   { iDestruct (big_sepM_map_seq with "Hf") as "Hf".
-    rewrite left_id_L length_replicate.
-    iApply (big_sepN_mono with "[$]"). iIntros.
-    rewrite right_id_L //.
-    rewrite lookup_total_replicate_2 //. lia. }
+    iDestruct (big_sepL_to_big_sepN with "Hf") as "Hf".
+    rewrite length_replicate.
+    iApply (big_sepN_mono with "Hf"). iIntros (i Hi) "H".
+    rewrite lookup_total_replicate_2; last lia. iFrame. }
 
   rewrite (fractional_split_n_times (cinv_own γ') n) //.
   iCombine "Hk Hf" as "Hk".

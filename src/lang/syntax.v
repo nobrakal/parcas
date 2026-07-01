@@ -1,4 +1,4 @@
-From Coq Require Import Wellfounded.
+From Stdlib Require Import Wellfounded.
 From stdpp Require Import strings binders gmap gmultiset.
 
 (* ------------------------------------------------------------------------ *)

@@ -79,9 +79,9 @@ Qed.
 Lemma sumall_insert_delete t n c :
    sumall (<[t:=n]> c) = n + sumall (delete t c).
 Proof.
-  rewrite -insert_delete_insert.
+  rewrite -insert_delete_eq.
   rewrite /sumall map_fold_insert_L //. intros; lia.
-  rewrite lookup_delete //.
+  rewrite lookup_delete_eq //.
 Qed.
 
 Lemma sumall_insert t n c :
@@ -647,7 +647,7 @@ Proof.
   { apply auth_update_alloc with (a':=c0) (b':={[t:=0]}).
     apply gmap_local_update. intros t'.
     destruct_decide (decide (t'=t)).
-    { subst. rewrite lookup_singleton. rewrite !Ht lookup_empty.
+    { subst. rewrite lookup_singleton_eq. rewrite !Ht lookup_empty.
       apply option_local_update_None. apply nat_local_update.
       rewrite !right_id_L //. }
     { rewrite lookup_singleton_ne //. } }
@@ -704,11 +704,11 @@ Proof.
       { assert ((t1,y) ∉ g).
         { pose proof (elem_of_sources t1 g). set_solver. }
         assert (t3=y) by set_solver. subst.
-        exists 0. rewrite lookup_insert //. }
+        exists 0. rewrite lookup_insert_eq //. }
       { assert ((t2,y) ∉ g).
         { pose proof (elem_of_sources t2 g). set_solver. }
         assert (t3=y) by set_solver. subst.
-        exists 0. rewrite lookup_insert //. } } }
+        exists 0. rewrite lookup_insert_eq //. } } }
   iSplitL "Hf".
   { iApply (interp_forks_mon_join with "[$]"); set_solver. }
   { iApply (interp_joins_mon_join with "[$]"); set_solver. }
@@ -812,8 +812,8 @@ Proof.
       exists n. split; last done.
       rewrite elem_of_union !elem_of_singleton in Hedge.
       destruct Hedge as [ Hedge | Hedge ]; inversion Hedge; subst.
-      { rewrite lookup_insert //. }
-      { rewrite lookup_insert_ne // lookup_insert //. } } }
+      { rewrite lookup_insert_eq //. }
+      { rewrite lookup_insert_ne // lookup_insert_eq //. } } }
 Qed.
 
 End Interp.
@@ -903,7 +903,7 @@ Module Initialization.
     iSplitR.
     { rewrite insert_empty !dom_singleton_L //. }
     iSplitR.
-    { iPureIntro. rewrite targets_empty lookup_insert. set_solver. }
+    { iPureIntro. rewrite targets_empty lookup_insert_eq. set_solver. }
     iSplitL "H0".
     { iApply big_sepM_singleton. iFrame. }
     { rewrite /cascade. rewrite sources_empty big_sepS_empty //. }

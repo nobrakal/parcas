@@ -2,11 +2,11 @@
 (** This file outlines the proof that the sum of weighted bit-lengths
     of right-shifted values of m is linearly bounded by 2m + 2(2^D - 1). *)
 From stdpp Require Import base ssreflect.
-Require Import Setoid.
-Require Import Morphisms.
-Require Import Arith.
-Require Import Nat.
-Require Import Lia.
+From Stdlib Require Import Setoid.
+From Stdlib Require Import Morphisms.
+From Stdlib Require Import Arith.
+From Stdlib Require Import Nat.
+From Stdlib Require Import Lia.
 
 From parcas.examples Require Import log_utils.
 

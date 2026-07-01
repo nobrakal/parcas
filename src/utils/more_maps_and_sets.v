@@ -5,7 +5,7 @@ Context `{Countable K} {V:Type}.
 
 Lemma lookup_insert_case (X:gmap K V) x y i :
   <[y:=i]> X !! x = if (decide (y=x)) then Some i else X !! x.
-Proof. case_decide; subst. rewrite lookup_insert //. rewrite lookup_insert_ne //. Qed.
+Proof. case_decide; subst. rewrite lookup_insert_eq //. rewrite lookup_insert_ne //. Qed.
 
 Lemma lookup_total_insert_case `{Inhabited V} (X:gmap K V) x y i :
   <[y:=i]> X !!! x = if (decide (y=x)) then i else X !!! x.
@@ -17,7 +17,7 @@ Lemma gmap_included_insert_notin (σ1 σ2:gmap K V) (l:K) (v:V) :
   σ1 ⊆ <[l:=v]>σ2.
 Proof.
   intros ?? l'. destruct_decide (decide (l=l')).
-  { subst. rewrite lookup_insert // not_elem_of_dom_1 //. }
+  { subst. rewrite lookup_insert_eq // not_elem_of_dom_1 //. }
   { rewrite !lookup_insert_ne //. }
 Qed.
 
@@ -36,9 +36,9 @@ Lemma insert_delete_ne k1 k2 v (e:gmap K V) :
 Proof.
   intros. apply map_eq. intros ?.
   rewrite !lookup_insert_case. case_decide; subst.
-  { rewrite lookup_delete_ne // lookup_insert //. }
+  { rewrite lookup_delete_ne // lookup_insert_eq //. }
   { destruct_decide (decide (k2=i)).
-    { subst. rewrite !lookup_delete //. }
+    { subst. rewrite !lookup_delete_eq //. }
     { rewrite !lookup_delete_ne // lookup_insert_ne //. } }
 Qed.
 
@@ -46,7 +46,7 @@ Lemma insert_id_delete (k:K) (v:V) (m:gmap K V) :
   m !! k = Some v ->
   m = <[k:=v]> (delete k m).
 Proof.
-  intros. rewrite insert_delete_insert insert_id //.
+  intros. rewrite insert_delete_eq insert_id //.
 Qed.
 
 End more_stdpp.

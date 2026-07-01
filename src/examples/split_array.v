@@ -110,8 +110,8 @@ Proof.
   intros j x Hx.
   assert (i < length vs) by eauto using lookup_lt_Some.
   destruct_decide (decide (i=j)); subst.
-  { rewrite lookup_insert in Hx. inversion Hx. subst.
-    rewrite list_lookup_insert //. }
+  { rewrite lookup_insert_eq in Hx. inversion Hx. subst.
+    rewrite list_lookup_insert_eq //. }
   { rewrite list_lookup_insert_ne //.
     rewrite lookup_insert_ne // in Hx. eauto. }
 Qed.
